@@ -94,7 +94,7 @@ function playRound(choiceA, choiceB) {
 // so that they’re declared inside of the new `playGame` function
 //Play 5 rounds by calling `playRound` 5 times.
 function playGame() {
-    for (let i = 01; i <= 5 ; i++) {
+    for (let i = 1; i <= 5 ; i++) {
         console.log("Round "+ i);
         getHumanChoice();
         getComputerChoice();
