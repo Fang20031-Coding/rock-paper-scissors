@@ -32,15 +32,15 @@ getComputerChoice();
 
 //Create value for human choice and prompt input
 let humanChoice = prompt("Please choose Rock, Paper or Scissor:");
-
+humanChoice = humanChoice.trim().toLowerCase();
 //Return human choice
 if (humanChoice === null) {
     console.log("You haven't choose yet!")
-} else if (humanChoice.trim().toLowerCase() === "rock") {
+} else if (humanChoice === "rock") {
     console.log("You chose Rock!");
-} else if (humanChoice.trim().toLowerCase() === "paper") {
+} else if (humanChoice === "paper") {
     console.log("You chose Paper!");
-} else if (humanChoice.trim().toLowerCase() === "scissors") {
+} else if (humanChoice === "scissors") {
     console.log("You chose Scissors!");
 } else {
     console.log("Invalid choice! Please choose Rock, Paper or Scissor.")
