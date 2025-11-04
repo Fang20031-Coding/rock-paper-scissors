@@ -1,16 +1,79 @@
+//Step 2: Write the logic to get the computer choice
+//Create value for computer choice
 let computerChoice = "";
 
+//Write function to generate computer choice
+//Generate a random number from 1 to 100
+//For 1 -> 33 = Rock, 34 -> 66 = Paper, 67 -> 100 = Scissors
 function getComputerChoice() {
     let randomNumber = Math.floor(Math.random() * 100) + 1;
-    console.log(randomNumber);
     if (randomNumber <= 33) {
-        computerChoice = "Rock";
+        computerChoice = "rock";
+        console.log("Computer chose Rock!");
     } else if (randomNumber > 33 && randomNumber <= 66) {
-        computerChoice = "Paper";
+        computerChoice = "paper";
+        console.log("Computer chose Paper!");
     } else {
-        computerChoice = "Scissors";
+        computerChoice = "scissors";
+        console.log("Computer chose Scissors!");
     }
 }
 
 getComputerChoice();
-console.log(computerChoice);
+//Step 3: Write the logic to get the human choice
+
+//Create value for human choice
+// let humanChoice = "";
+// console.log(humanChoice);
+
+//Write function to get human choice
+//prompt input
+// humanChoice = prompt("Please choose Rock, Paper or Scissor:");
+
+//Create value for human choice and prompt input
+let humanChoice = prompt("Please choose Rock, Paper or Scissor:");
+
+//Return human choice
+if (humanChoice === null) {
+    console.log("You haven't choose yet!")
+} else if (humanChoice.trim().toLowerCase() === "rock") {
+    console.log("You chose Rock!");
+} else if (humanChoice.trim().toLowerCase() === "paper") {
+    console.log("You chose Paper!");
+} else if (humanChoice.trim().toLowerCase() === "scissors") {
+    console.log("You chose Scissors!");
+} else {
+    console.log("Invalid choice! Please choose Rock, Paper or Scissor.")
+}
+
+
+//Step 4: Declare player score variable
+//Create two new variables named `humanScore` and `computerScore`
+//in the global scope. Initialize those variables with the value of `0`.
+
+let humanScore = 0;
+let computerScore = 0;
+
+//Step 5: Write the logic to play a single round
+//Create a new function named playRound, declare 2 parameters for
+//`humanChoice` and `computerChoice`. Use these two parameters to 
+// take the human and computer choices as arguments.
+function playRound(choiceA, ChoiceB) {
+    if (choiceA === "Rock") {
+        if (ChoiceB === "Rock") {
+            console.log("Draw!");
+        } else if (ChoiceB === "Paper") {
+            console.log("You lose!");
+        } else {
+            console.log("You win!")
+        }
+    }
+}
+playRound(humanChoice, computerChoice);
+//Make your function’s `humanChoice` parameter case-insensitive
+//so that players can input “rock”, “ROCK”, “RocK”, or other variations.
+
+//Write the code for your `playRound` function to `console.log` 
+// a string value representing the round winner, such as: “You lose! Paper beats Rock”.
+
+//Increment the `humanScore` or `computerScore` variable based on the round winner.
