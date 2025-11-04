@@ -21,18 +21,10 @@ function getComputerChoice() {
 
 getComputerChoice();
 //Step 3: Write the logic to get the human choice
-
-//Create value for human choice
-// let humanChoice = "";
-// console.log(humanChoice);
-
-//Write function to get human choice
-//prompt input
-// humanChoice = prompt("Please choose Rock, Paper or Scissor:");
-
 //Create value for human choice and prompt input
 let humanChoice = prompt("Please choose Rock, Paper or Scissor:");
 humanChoice = humanChoice.trim().toLowerCase();
+
 //Return human choice
 if (humanChoice === null) {
     console.log("You haven't choose yet!")
@@ -46,13 +38,9 @@ if (humanChoice === null) {
     console.log("Invalid choice! Please choose Rock, Paper or Scissor.")
 }
 
-console.log(humanChoice);
-
-
 //Step 4: Declare player score variable
 //Create two new variables named `humanScore` and `computerScore`
 //in the global scope. Initialize those variables with the value of `0`.
-
 let humanScore = 0;
 let computerScore = 0;
 
@@ -60,38 +48,44 @@ let computerScore = 0;
 //Create a new function named playRound, declare 2 parameters for
 //`humanChoice` and `computerChoice`. Use these two parameters to 
 // take the human and computer choices as arguments.
+//Make your function’s `humanChoice` parameter case-insensitive
+//so that players can input “rock”, “ROCK”, “RocK”, or other variations.
+//Write the code for your `playRound` function to `console.log` 
+// a string value representing the round winner, such as: “You lose! Paper beats Rock”.
+//Increment the `humanScore` or `computerScore` variable based on the round winner.
 function playRound(choiceA, choiceB) {
     if (choiceA === "rock") {
         if (choiceB === "rock") {
             console.log("Match draw!");
         } else if (choiceB === "paper") {
             console.log("Computer win!");
+            computerScore++;
         } else {
             console.log("Human win!");
+            humanScore++;
         }
     } else if (choiceA === "paper") {
         if (choiceB === "paper") {
             console.log("Match draw!");
         } else if (choiceB === "scissors" ) {
             console.log("Computer win!");
+            computerScore++;
         } else {
             console.log("Human win!");
+            humanScore++;
         }
     } else if (choiceA === "scissors") {
         if (choiceB === "scissors") {
             console.log("Match draw!");
         } else if (choiceB === "rock") {
             console.log("Computer win!");
+            computerScore++;
         } else {
             console.log("Human win!");
+            humanScore++;
         }
     }
 }
 playRound(humanChoice, computerChoice);
-//Make your function’s `humanChoice` parameter case-insensitive
-//so that players can input “rock”, “ROCK”, “RocK”, or other variations.
 
-//Write the code for your `playRound` function to `console.log` 
-// a string value representing the round winner, such as: “You lose! Paper beats Rock”.
 
-//Increment the `humanScore` or `computerScore` variable based on the round winner.
