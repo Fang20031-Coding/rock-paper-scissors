@@ -9,17 +9,13 @@ function getComputerChoice() {
     let randomNumber = Math.floor(Math.random() * 100) + 1;
     if (randomNumber <= 33) {
         computerChoice = "rock";
-        console.log("Computer chose Rock!");
-    } else if (randomNumber > 33 && randomNumber <= 66) {
+    } else if (randomNumber <= 66) {
         computerChoice = "paper";
-        console.log("Computer chose Paper!");
     } else {
         computerChoice = "scissors";
-        console.log("Computer chose Scissors!");
     }
+    console.log("Computer chose " + computerChoice.charAt(0).toUpperCase() + computerChoice.slice(1) + "!");
 }
-getComputerChoice();
-
 
 //Step 3: Write the logic to get the human choice
 //Create value for human choice
@@ -41,10 +37,6 @@ function getHumanChoice() {
         console.log("Invalid choice! Please choose Rock, Paper or Scissor.")
     }
 }
-getHumanChoice();
-
-
-
 
 //Step 4: Declare player score variable
 //Create two new variables named `humanScore` and `computerScore`
@@ -95,8 +87,6 @@ function playRound(choiceA, choiceB) {
     }
 }
 
-playRound(humanChoice, computerChoice);
-
 //Step 6: Write the logic to play the entire game
 //Create a new function named `playGame`.
 //
@@ -104,7 +94,14 @@ playRound(humanChoice, computerChoice);
 // so that they’re declared inside of the new `playGame` function
 //Play 5 rounds by calling `playRound` 5 times.
 function playGame() {
-    
+    for (let i = 0; i < 5 ; i++) {
+        getHumanChoice();
+        getComputerChoice();
+        playRound(humanChoice, computerChoice);
+    }
+    console.log(`Total score:
+Human: `+ humanScore +
+    ` - Computer: ` +computerScore)
 }
-
+playGame();
 
