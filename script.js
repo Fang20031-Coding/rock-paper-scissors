@@ -46,6 +46,8 @@ if (humanChoice === null) {
     console.log("Invalid choice! Please choose Rock, Paper or Scissor.")
 }
 
+console.log(humanChoice);
+
 
 //Step 4: Declare player score variable
 //Create two new variables named `humanScore` and `computerScore`
@@ -58,14 +60,30 @@ let computerScore = 0;
 //Create a new function named playRound, declare 2 parameters for
 //`humanChoice` and `computerChoice`. Use these two parameters to 
 // take the human and computer choices as arguments.
-function playRound(choiceA, ChoiceB) {
-    if (choiceA === "Rock") {
-        if (ChoiceB === "Rock") {
-            console.log("Draw!");
-        } else if (ChoiceB === "Paper") {
-            console.log("You lose!");
+function playRound(choiceA, choiceB) {
+    if (choiceA === "rock") {
+        if (choiceB === "rock") {
+            console.log("Match draw!");
+        } else if (choiceB === "paper") {
+            console.log("Computer win!");
         } else {
-            console.log("You win!")
+            console.log("Human win!");
+        }
+    } else if (choiceA === "paper") {
+        if (choiceB === "paper") {
+            console.log("Match draw!");
+        } else if (choiceB === "scissors" ) {
+            console.log("Computer win!");
+        } else {
+            console.log("Human win!");
+        }
+    } else if (choiceA === "scissors") {
+        if (choiceB === "scissors") {
+            console.log("Match draw!");
+        } else if (choiceB === "rock") {
+            console.log("Computer win!");
+        } else {
+            console.log("Human win!");
         }
     }
 }
