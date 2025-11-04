@@ -18,25 +18,33 @@ function getComputerChoice() {
         console.log("Computer chose Scissors!");
     }
 }
-
 getComputerChoice();
+
+
 //Step 3: Write the logic to get the human choice
+//Create value for human choice
+let humanChoice = "";
+function getHumanChoice() {
 //Create value for human choice and prompt input
-let humanChoice = prompt("Please choose Rock, Paper or Scissor:");
-humanChoice = humanChoice.trim().toLowerCase();
+    humanChoice = prompt("Please choose Rock, Paper or Scissor:").trim().toLowerCase();
 
 //Return human choice
-if (humanChoice === null) {
-    console.log("You haven't choose yet!")
-} else if (humanChoice === "rock") {
-    console.log("You chose Rock!");
-} else if (humanChoice === "paper") {
-    console.log("You chose Paper!");
-} else if (humanChoice === "scissors") {
-    console.log("You chose Scissors!");
-} else {
-    console.log("Invalid choice! Please choose Rock, Paper or Scissor.")
+    if (humanChoice === null) {
+        console.log("You haven't choose yet!")
+    } else if (humanChoice === "rock") {
+        console.log("You chose Rock!");
+    } else if (humanChoice === "paper") {
+        console.log("You chose Paper!");
+    } else if (humanChoice === "scissors") {
+        console.log("You chose Scissors!");
+    } else {
+        console.log("Invalid choice! Please choose Rock, Paper or Scissor.")
+    }
 }
+getHumanChoice();
+
+
+
 
 //Step 4: Declare player score variable
 //Create two new variables named `humanScore` and `computerScore`
@@ -86,6 +94,17 @@ function playRound(choiceA, choiceB) {
         }
     }
 }
+
 playRound(humanChoice, computerChoice);
+
+//Step 6: Write the logic to play the entire game
+//Create a new function named `playGame`.
+//
+//Move your `playRound` function and score variables 
+// so that they’re declared inside of the new `playGame` function
+//Play 5 rounds by calling `playRound` 5 times.
+function playGame() {
+    
+}
 
 
