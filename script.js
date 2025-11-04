@@ -56,7 +56,7 @@ let computerScore = 0;
 function playRound(choiceA, choiceB) {
     if (choiceA === "rock") {
         if (choiceB === "rock") {
-            console.log("Match draw!");
+            console.log("Round draw!");
         } else if (choiceB === "paper") {
             console.log("Computer win!");
             computerScore++;
@@ -66,7 +66,7 @@ function playRound(choiceA, choiceB) {
         }
     } else if (choiceA === "paper") {
         if (choiceB === "paper") {
-            console.log("Match draw!");
+            console.log("Round draw!");
         } else if (choiceB === "scissors" ) {
             console.log("Computer win!");
             computerScore++;
@@ -76,7 +76,7 @@ function playRound(choiceA, choiceB) {
         }
     } else if (choiceA === "scissors") {
         if (choiceB === "scissors") {
-            console.log("Match draw!");
+            console.log("Round draw!");
         } else if (choiceB === "rock") {
             console.log("Computer win!");
             computerScore++;
@@ -94,14 +94,13 @@ function playRound(choiceA, choiceB) {
 // so that they’re declared inside of the new `playGame` function
 //Play 5 rounds by calling `playRound` 5 times.
 function playGame() {
-    for (let i = 0; i < 5 ; i++) {
+    for (let i = 01; i <= 5 ; i++) {
+        console.log("Round "+ i);
         getHumanChoice();
         getComputerChoice();
         playRound(humanChoice, computerChoice);
     }
-    console.log(`Total score:
-Human: `+ humanScore +
-    ` - Computer: ` +computerScore)
+    console.log(`Game finished\nTotal score:\nHuman: ` + humanScore + `\nComputer: ` +computerScore)
 }
 playGame();
 
